@@ -26,22 +26,22 @@ Output: ["ab","ba"]  (any order)
 
 def permutate_input(in_s):
     result = []
-    used = [False]*len(in_s)
+    already_done = [False]*len(in_s)
 
     def backtrack_res(in_):
         if len(in_) == len(in_s):
             result.append("".join(in_))
         for i in range(len(in_s)):
             print(i, in_s)
-            if used[i]:
+            if already_done[i]:
                 continue
             
-            used[i] = True
+            already_done[i] = True
             in_.append(in_s[i])
 
             backtrack_res(in_)
 
-            used[i] = False
+            already_done[i] = False
 
     backtrack_res([])
 
